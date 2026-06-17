@@ -842,6 +842,14 @@ document.addEventListener("keydown",e=>{if(e.key==="Escape")closeModal();});
 document.getElementById("lang").querySelectorAll("button").forEach(b=>b.onclick=()=>setLang(b.dataset.l));
 document.getElementById("yr").textContent=new Date().getFullYear();
 
+/* mobile hamburger nav */
+const navToggle=document.getElementById("navToggle");
+const navLinks=document.querySelector(".nav-links");
+if(navToggle&&navLinks){
+  navToggle.onclick=()=>{const open=navLinks.classList.toggle("open");navToggle.setAttribute("aria-expanded",open?"true":"false");navToggle.textContent=open?"\u2715":"\u2630";};
+  navLinks.querySelectorAll("a").forEach(a=>a.addEventListener("click",()=>{navLinks.classList.remove("open");navToggle.setAttribute("aria-expanded","false");navToggle.textContent="\u2630";}));
+}
+
 const form=document.getElementById("applyForm");
 form.addEventListener("submit",async e=>{
   e.preventDefault();
